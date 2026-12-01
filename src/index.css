@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* ============================================================
+   BRAND TOKENS
+   Hex values below are VERIFIED — pulled directly from the
+   stylesheet custom properties served on makeup-artist-london.co.uk
+   (--bg, --surface, --line, --text, --muted, --accent and the
+   --paper-* light set). Tones marked "derived" are INFERRED
+   extensions of that palette for depth and semantic states.
+   ============================================================ */
+@theme {
+  --color-espresso: #14110f;
+  --color-surface: #1e1a17;
+  --color-surface2: #262019;
+  --color-line: #342e29;
+  --color-ivory: #f3ede6;
+  --color-muted: #a89c8e;
+  --color-gold: #c8a86a;
+  --color-golddeep: #8a6a38;
+  --color-paper: #f6f1ea;
+  --color-paperline: #e3d9cc;
+  --color-ink: #2b2724;
+  --color-inkmuted: #6f655b;
+  --color-blush: #c98b7e;
+  --color-sage: #8fa97c;
+  --color-amber: #d9a441;
+  --color-terracotta: #b4553f;
+  --color-dusk: #7e9ab0;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-espresso);
+    color: var(--color-ivory);
+    font-family: var(--font-body);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  blockquote {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-espresso);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* Brand-language scrollbar (not the browser default) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-golddeep) var(--color-surface);
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: #100e0c;
+    border-left: 1px solid var(--color-line);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-gold) 0%, var(--color-golddeep) 100%);
+    border: 2px solid #100e0c;
+    border-radius: 99px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.6875rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  /* WCAG AA adjustment: the brand gold #C8A86A only reaches 2.0:1 on the paper
+     background #F6F1EA. On light sections the eyebrow uses the brand's own
+     --paper-accent (#8A6A38) darkened to #7A5C2E, which measures 5.5:1. */
+  .eyebrow-ink {
+    color: #7a5c2e;
+  }
+  .link-ink {
+    color: #7a5c2e;
+  }
+  .rule-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-golddeep), transparent);
+  }
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  .gold-underline {
+    background-image: linear-gradient(90deg, var(--color-gold), var(--color-gold));
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gold-underline:hover {
+    background-size: 100% 1px;
+  }
+  .shimmer {
+    background: linear-gradient(
+      100deg,
+      var(--color-golddeep) 0%,
+      var(--color-gold) 32%,
+      #f0dfb8 46%,
+      var(--color-gold) 60%,
+      var(--color-golddeep) 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 7s linear infinite;
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -220% 0;
+    }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  .floaty {
+    animation: floaty 9s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-11px);
+    }
+  }
+  .pulse-dot {
+    animation: pulsedot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulsedot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(200, 168, 106, 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 9px rgba(200, 168, 106, 0);
+    }
+  }
+  .marquee-track {
+    animation: marquee 42s linear infinite;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .no-bar::-webkit-scrollbar {
+    height: 6px;
+  }
+  .drawer-in {
+    animation: drawerin 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes drawerin {
+    from {
+      transform: translateX(26px);
+      opacity: 0;
+    }
+  }
+  .pop-in {
+    animation: popin 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes popin {
+    from {
+      transform: scale(0.97) translateY(8px);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
